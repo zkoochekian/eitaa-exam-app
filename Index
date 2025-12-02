@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ربات آزمون — برنامک</title>
+  <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+  <style>
+    body { font-family: Tahoma, IranSans, sans-serif; padding: 20px; background:#f7f7fb; color:#222; }
+    .card { max-width:720px; margin:30px auto; background:white; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.06); padding:24px; text-align:center; }
+    h1 { margin:0 0 8px 0; font-size:24px; }
+    p { color:#555; }
+    button { margin-top:18px; padding:12px 20px; font-size:16px; border-radius:10px; border: none; cursor:pointer; }
+    .start { background:#5b6df6; color:white; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>ربات آزمون‌ساز</h1>
+    <p>سلام! با این برنامک می‌تونی آزمون‌های کوتاه بسازی و شروع کنی. برای شروع روی دکمه کلیک کن.</p>
+    <button class="start" id="btnStart">شروع آزمون</button>
+
+    <div id="quiz" style="display:none; margin-top:20px; text-align:left;">
+      <!-- البته این بخش نمونه است؛ بعدا سوالات را از سرور یا فایل JSON بگیریم -->
+      <h3>نمونهٔ سوال</h3>
+      <ol>
+        <li>پایتون زبان برنامه‌نویسی است؟ <br><b>جواب:</b> بله (True/False)</li>
+        <li>2 + 2 = ? <br><b>جواب:</b> 4</li>
+      </ol>
+      <p style="color:#444">(این فقط نمونه است — می‌توانیم آن را داینامیک کنیم)</p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('btnStart').addEventListener('click', function(){
+      // اگر داخل ایتا اجرا می‌شود، دستورات SDK را فراخوانی کن
+      if (window.Eitaa && window.Eitaa.WebApp) {
+        // می‌توانیم با SDK اطلاعات کاربر را هم بخوانیم
+        // مثلاً نام کاربر: window.Eitaa.WebApp.initDataUnsafe?.user?.first_name
+        window.Eitaa.WebApp.expand(); // نمونه: پنجره را باز کن
+      }
+
+      // نمایش محتوای نمونهٔ آزمون
+      document.getElementById('quiz').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
